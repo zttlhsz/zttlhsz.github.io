@@ -36,7 +36,7 @@ img:hover {
 }
 
 body {
-  background-color: #151515;
+  background-color: #0e0e0e;
   color: #d9d9d9;
   font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
@@ -46,7 +46,7 @@ body {
 .svg {
   position: fixed;
   z-index: -9999;
-  fill: #0e0e0e;
+  fill: #151515;
   fill-opacity: 1;
 }
 
@@ -57,18 +57,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 3rem;
-  font-size: clamp(3rem, 2.6478873239rem + 1.5023474178vw, 4rem);
+  font-size: 2.625rem;
+  font-size: clamp(2.625rem, 2.1408450704rem + 2.0657276995vw, 4rem);
 }
 
 h2 {
-  font-size: 2.25rem;
-  font-size: clamp(2.25rem, 1.985915493rem + 1.1267605634vw, 3rem);
+  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.4419014085rem + 1.3145539906vw, 2.625rem);
 }
 
 .grid-layout {
   display: grid;
-  grid-template-columns: clamp(5vw, calc(-33.75em + 65vw), 20vw) repeat(1, minmax(0, 1fr)) clamp(5vw, calc(-33.75em + 65vw), 20vw);
+  grid-template-columns: clamp(5vw, calc(-45em + 85vw), 25vw) repeat(1, minmax(0, 1fr)) clamp(5vw, calc(-45em + 85vw), 25vw);
   grid-auto-flow: column;
   width: 100%;
 }
@@ -77,11 +77,11 @@ h2 {
 }
 
 .navigation, .hero {
-  padding: 3.125rem 0;
+  padding: 3.4375rem 0;
 }
 @media (width <= 40em) {
   .navigation, .hero {
-    padding: 1.5625rem;
+    padding: 1.875rem;
   }
 }
 
@@ -97,6 +97,7 @@ h2 {
   justify-content: space-between;
   align-items: center;
   flex-direction: row;
+  gap: 0.9375rem;
 }
 @media (width <= 56.25em) {
   .hero {
@@ -105,6 +106,7 @@ h2 {
     align-items: stretch;
     flex-direction: column-reverse;
     text-align: center;
+    gap: 0;
   }
   .hero .hero-image {
     margin-inline: auto;
