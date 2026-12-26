@@ -1,0 +1,79 @@
+@use '../utils' as u
+
+.navigation, .hero
+    padding: u.rem(50) 0
+
+    @include u.breakpoint-down('small')
+        padding: u.rem(25)
+
+.navigation
+    @include u.flex(space-between)
+
+.hero
+    @include u.flex(space-between, center)
+
+    @include u.breakpoint-down('medium')
+        @include u.flex(space-between, stretch, column-reverse)
+        text-align: center
+
+        .hero-image
+            margin-inline: auto
+
+.logo
+    font-size: u.$fs-logo
+    font-weight: u.$fw-bold
+
+.socials > *
+    @include u.flex(flex-end)
+    gap: u.rem(10)
+
+    & li
+        padding: u.rem(5)
+        border: 1px solid white
+        border-radius: 15px
+
+        & a
+            color: white
+
+        &:hover
+            background-color: white
+
+            & a
+                color: black
+
+.hero-content
+    min-width: 0
+    padding-top: u.rem(50)
+
+    & h1
+        padding-bottom: u.rem(50)
+
+        & span
+            border-bottom: 10px solid u.$c-accent
+
+    & p
+        padding: 0 u.rem(50) u.rem(50) 0
+        line-height: u.rem(25)
+
+        @include u.breakpoint-down('medium')
+            padding: 0 0 u.rem(25) 0 
+
+.hero-button
+    padding: 15px
+    background-color: u.$c-primary
+    border-bottom: 3px solid u.$c-accent
+    color: u.$c-heading
+    font-weight: u.$fw-bold
+    text-transform: uppercase
+    letter-spacing: 1px
+    transition: ease-in-out 1s
+
+    &:hover
+        background-color: u.$c-accent
+        border-color: u.$c-heading
+        color: u.$c-primary
+        
+
+.hero-image
+    width: clamp(u.rem(240), 40%, u.rem(560))
+    height: auto
