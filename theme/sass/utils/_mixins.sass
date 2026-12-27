@@ -1,3 +1,4 @@
+
 @use 'functions' as f
 @use 'sass:math'
 @use 'sass:map'
@@ -9,10 +10,12 @@
 
   font-size: $min-value
   font-size: clamp(#{if(sass($min-value > $max-value): $max-value; else: $min-value)}, #{$calc-value}, #{if(sass($min-value > $max-value): $min-value; else: $max-value)})
+
 $breakpoints: (
   'small': f.em(640),
   'medium': f.em(900),
   'large': f.em(1200),
+  'default': f.em(1920)
 )
 
 =breakpoint($size)
@@ -23,9 +26,11 @@ $breakpoints: (
   @media (width <= map.get($breakpoints, $size))
     @content
 
-=grid($columns, $grid-column, $min-gutter: 5vw, $max-gutter: 20vw)
-  $min-vw: map.get($breakpoints, 'medium')
-  $max-vw: map.get($breakpoints, 'large')
+=grid($columns, $max-outer-gutters, $min-outer-gutters, $alignment)
+  $min-vw: map.get($breakpoints, 'small')
+  $max-vw: map.get($breakpoints, 'default')
+  $min-gutter: math.div($min-outer-gutters, 2)
+  $max-gutter: math.div($max-outer-gutters, 2)
   $min-value: math.div($min-vw * $min-gutter, 100vw)
   $max-value: math.div($max-vw * $max-gutter, 100vw)
   $factor: math.div($max-value - $min-value, $max-vw - $min-vw)
@@ -35,14 +40,73 @@ $breakpoints: (
 
   display: grid
   grid-template-columns: $gutter repeat($columns, minmax(0, 1fr)) $gutter
-  grid-auto-flow: column
-  width: 100%
+  justify-content: $alignment
 
   > *
-    grid-column: $grid-column
+    grid-column: 2 / -2
 
-=flex($justify-content: space-between, $align-items: stretch, $flex-direction: row)
+=flexbox($columns: 1, $flow: inline, $align: left, $child-align: left, $gap: 0px)
   display: flex
-  justify-content: $justify-content
-  align-items: $align-items
-  flex-direction: $flex-direction
+  gap: $gap
+
+  @if $flow == stack
+    flex-direction: column
+
+  @if $flow == reverse
+    flex-direction: column-reverse
+
+  @else if $flow == inline
+    flex-direction: row
+    flex-wrap: wrap
+
+  @if $align == left
+    justify-content: start
+
+  @else if $align == right
+    justify-content: end
+
+  @else if $align == middle
+    justify-content: center
+
+  @else if $align == expand
+    justify-content: space-between
+
+  @else if $align == inherit
+    justify-content: var(--flex-child-justify, flex-start)
+
+  @if $child-align == left
+    > *
+      --flex-child-align: flex-start
+      --flex-child-justify: flex-start
+      --flex-child-text: left
+
+  @else if $child-align == right
+    > *
+      --flex-child-align: flex-end
+      --flex-child-justify: flex-end
+      --flex-child-text: right
+
+  @else if $child-align == middle
+    > *
+      --flex-child-align: center
+      --flex-child-justify: center
+      --flex-child-text: center
+
+  > *
+    box-sizing: border-box
+    min-width: 0
+    display: flex
+    flex-direction: column
+    text-align: var(--flex-child-text, left)
+    align-items: var(--flex-child-align, flex-start)
+
+    @if $flow == inline
+      flex: 0 1 calc(#{math.div(100%, $columns)} - #{math.div(($columns - 1) * $gap, $columns)})
+      max-width: 100%
+    @else
+      flex: 0 1 auto
+      max-width: 100%
+      width: 100%
+
+=smooth
+  transition: all ease-in-out 0.5s

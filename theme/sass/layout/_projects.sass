@@ -1,0 +1,50 @@
+@use '../utils' as u
+
+.projects
+    text-transform: uppercase
+
+    & span
+        border-bottom: 10px solid u.$c-accent
+
+.project-card
+    margin: u.rem(25) 0
+
+    & > *
+        margin: u.rem(10) 0
+
+.project-image
+    max-width: fit-content
+    position: relative
+    overflow: hidden
+    cursor: pointer
+
+    img
+        display: block
+
+    .image-overlay
+        position: absolute
+        inset: 0
+        display: flex
+        justify-content: center
+        align-items: center
+        background: rgba(0, 0, 0, 0.75)
+        opacity: 0
+        @include u.smooth
+
+        i
+            color: white
+            font-size: 2rem
+
+    &:hover
+        .image-overlay
+            opacity: 1
+
+            i
+                transform: scale(1.15)
+
+.project-name
+    text-transform: uppercase
+
+.project-tags
+    display: flex
+    gap: u.rem(10)

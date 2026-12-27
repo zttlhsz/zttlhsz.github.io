@@ -6,3 +6,5 @@ async function loadContent(elementId, filePath) {
 }
 
 loadContent('header', 'content/header.html');
+loadContent('projects', 'content/projects.html');
+loadContent('footer', 'content/footer.html');

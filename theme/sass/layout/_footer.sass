@@ -1,0 +1,13 @@
+@use '../utils' as u
+    
+.footer
+    color: u.$c-heading
+
+.focus
+    padding: u.rem(50) u.rem(50) u.rem(100) u.rem(50)
+
+    @include u.breakpoint-down('small')
+        padding: 0
+
+.links
+    font-weight: u.$fw-bold
