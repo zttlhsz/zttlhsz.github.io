@@ -479,6 +479,9 @@ button:hover {
 .footer {
   color: #ffffff;
 }
+.footer p {
+  text-align: left;
+}
 
 .links {
   font-weight: 700;
