@@ -1,16 +1,10 @@
 @use '../utils' as u
 
-.projects
-    text-transform: uppercase
-
-    & span
-        border-bottom: 10px solid u.$c-accent
-
 .project-card
-    margin: u.rem(25) 0
+    +u.margin(bottom, 25, fix, small)
 
     & > *
-        margin: u.rem(10) 0
+        +u.margin(bottom, 15, fix, small)
 
 .project-image
     max-width: fit-content
@@ -29,7 +23,7 @@
         align-items: center
         background: rgba(0, 0, 0, 0.75)
         opacity: 0
-        @include u.smooth
+        +u.smooth
 
         i
             color: white
@@ -46,5 +40,22 @@
     text-transform: uppercase
 
 .project-tags
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: u.rem(10)
+
+    & p
+        +u.padding(all, 10, fix, small)
+        border: 1px solid u.$c-accent
+        border-radius: u.rem(20)
+        background-color: u.$c-secondary
+        color: u.$c-accent
+        font-size: u.rem(13)
+        font-weight: u.$fw-bold
+        line-height: 1
+        text-align: left
+
+.project-buttons
     display: flex
     gap: u.rem(10)

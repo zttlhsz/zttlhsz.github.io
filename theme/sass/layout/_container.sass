@@ -1,26 +1,52 @@
 @use '../utils' as u
 
 .grid-layout
-    @include u.grid(1, 50vw, 20vw, center)
+    +u.grid(1, 50vw, 20vw, center)
 
-.flex
-    @include u.flexbox(2, inline, expand, left, u.rem(20))
-
-    @include u.breakpoint-down('medium')
-        @include u.flexbox(1, stack, middle, middle, u.rem(0))
-
-.section-title
-    padding: u.rem(20) 0
+.section-title, .page-title
+    +u.margin(bottom, 50, fix, small)
     text-align: center
     font-size: u.$fs-title
     font-weight: u.$fw-bold
     color: u.$c-heading
 
     & span
-        border-bottom: 10px solid u.$c-accent
+        position: relative
+        display: inline-block
+
+        &::after
+            content: ''
+            position: absolute
+            left: 50%
+            bottom: -25px
+            width: 60%
+            height: 10px
+            transform: translateX(-50%)
+            background: u.$c-accent
 
     & design
         color: u.$c-accent
 
+.section-container, .page-container
+    +u.margin(bottom, 75, fix, small)
+
 .section-container
-    margin-bottom: u.rem(25)
+    +u.flexbox(2, inline, expand, left, u.rem(20))
+
+    +u.breakpoint('medium')
+        +u.flexbox(1, stack, middle, middle, u.rem(0))
+
+.focus
+    +u.margin(bottom, 75, 5, small)
+
+.highlight
+    +u.state-highlight
+    
+.back
+    +u.state-active
+
+.center
+    justify-self: center
+
+.right
+    justify-self: right

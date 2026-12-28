@@ -1,60 +1,73 @@
 @use '../utils' as u
 
 .navigation, .hero
-    padding: u.rem(50) 0
+    +u.padding(y, 50, 25, small)
 
 .navigation
-    @include u.flexbox(2, inline, expand, left)
+    +u.flexbox(3, inline, expand, middle)
+
+    & > *
+        display: flow
 
 .logo
-    display: flow
+    text-align: left
     font-size: u.$fs-logo
     font-weight: u.$fw-bold
     color: u.$c-heading
 
+.menu
+    font-weight: u.$fw-bold
+    
+    & a
+        color: u.$c-link
+        +u.smooth
+
+        &:not(:last-child)
+            +u.padding(right, 20, 10, small)
+
+        &:hover
+            color: u.$c-accent
+
 .socials
-    @include u.flexbox(3, inline, middle, middle, u.rem(10))
-    width: fit-content
-    flex: 0 0 auto
+    +u.flexbox(3, inline, right, middle, u.rem(10))
 
     & > *
+        +u.circle(u.rem(30))
+        +u.padding(all, 5, fix, small)
         color: u.$c-link
-        transition: ease-in-out 1s
-        padding: u.rem(5)
         border: 1px solid u.$c-link
-        border-radius: u.rem(15)
+        transition: ease-in-out 1s
 
         &:hover
             background-color: u.$c-link
             color: u.$c-accent
 
 .hero
-    @include u.flexbox(2, inline, middle, left, u.rem(20))
+    +u.flexbox(2, inline, middle, left, u.rem(20))
 
     & > *:last-child
         align-self: flex-start
 
-    @include u.breakpoint-down('medium')
-        @include u.flexbox(1, reverse, middle, middle, u.rem(0))
-
+    +u.breakpoint('medium')
+        +u.flexbox(1, reverse, middle, middle, u.rem(0))
 
 .hero-content
     justify-content: center
 
     & > *
-        margin: u.rem(25) 0
+        +u.margin(y, 25, 15, small)
 
     & h1 span
         border-bottom: 10px solid u.$c-accent
 
     & p
-        line-height: u.rem(25)
+        text-align: left
 
 .hero-image
     /* width: clamp(u.rem(240), 40%, u.rem(560))
     width: fit-content
     filter: grayscale(1)
-    @include u.smooth
+    +u.smooth
 
     &:hover
         filter: grayscale(0)

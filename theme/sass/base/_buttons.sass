@@ -1,16 +1,12 @@
 @use '../utils' as u
     
 button
-    background-color: u.$c-primary
-    border-bottom: 3px solid u.$c-accent
-    color: u.$c-heading
     font-family: inherit
     font-weight: u.$fw-bold
     text-transform: uppercase
     letter-spacing: 1px
-    @include u.smooth
+    +u.state-default
+    +u.smooth
 
     &:hover
-        background-color: u.$c-accent
-        border-color: u.$c-heading
-        color: u.$c-primary
+        +u.state-active

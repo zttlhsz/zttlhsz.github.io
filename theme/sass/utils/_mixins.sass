@@ -1,15 +1,22 @@
 
 @use 'functions' as f
+@use 'variables' as *
 @use 'sass:math'
 @use 'sass:map'
 @use 'sass:string'
 
-=fs-fluid($min-vw, $max-vw, $min-value, $max-value)
-  $factor: math.div(1, ($max-vw - $min-vw)) * ($max-value - $min-value)
-  $calc-value: string.unquote('#{ $min-value - ($min-vw * $factor) } + #{ 100vw * $factor }')
+=font-size-responsive($min-vw, $max-vw, $min-value, $max-value)
+  +responsive-property(font-size, $min-vw, $max-vw, $min-value, $max-value)
 
-  font-size: $min-value
-  font-size: clamp(#{if(sass($min-value > $max-value): $max-value; else: $min-value)}, #{$calc-value}, #{if(sass($min-value > $max-value): $min-value; else: $max-value)})
+=responsive-property($property, $min-vw, $max-vw, $min-value, $max-value)
+  @if $min-value == $max-value
+    #{$property}: $min-value
+  @else
+    $factor: math.div(1, ($max-vw - $min-vw)) * ($max-value - $min-value)
+    $calc-value: string.unquote('#{ $min-value - ($min-vw * $factor) } + #{ 100vw * $factor }')
+
+    #{$property}: $min-value
+    #{$property}: clamp(#{if(sass($min-value > $max-value): $max-value; else: $min-value)}, #{$calc-value}, #{if(sass($min-value > $max-value): $min-value; else: $max-value)})
 
 $breakpoints: (
   'small': f.em(640),
@@ -19,12 +26,48 @@ $breakpoints: (
 )
 
 =breakpoint($size)
-  @media (width >= map.get($breakpoints, $size))
-    @content
-
-=breakpoint-down($size)
   @media (width <= map.get($breakpoints, $size))
     @content
+
+=responsive-spacing($property, $direction, $max-value, $min-value, $breakpoint)
+  @if not map.has-key($breakpoints, $breakpoint)
+    @error 'Unknown breakpoint: #{$breakpoint}.'
+
+  $min-vw: math.div(map.get($breakpoints, $breakpoint), 1em) * 1rem
+  $max-vw: math.div(map.get($breakpoints, 'default'), 1em) * 1rem
+  $max-spacing: f.rem($max-value)
+  $min-spacing: $max-spacing
+  @if $min-value != fix
+    $min-spacing: f.rem($min-value)
+  $top-property: string.unquote('#{$property}-top')
+  $bottom-property: string.unquote('#{$property}-bottom')
+  $left-property: string.unquote('#{$property}-left')
+  $right-property: string.unquote('#{$property}-right')
+
+  @if $direction == all
+    +responsive-property($property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == top
+    +responsive-property($top-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == bottom
+    +responsive-property($bottom-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == left
+    +responsive-property($left-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == right
+    +responsive-property($right-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == y
+    +responsive-property($top-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+    +responsive-property($bottom-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else if $direction == x
+    +responsive-property($left-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+    +responsive-property($right-property, $min-vw, $max-vw, $min-spacing, $max-spacing)
+  @else
+    @error 'Unknown spacing direction: #{$direction}.'
+
+=margin($direction, $max-value, $min-value, $breakpoint)
+  +responsive-spacing(margin, $direction, $max-value, $min-value, $breakpoint)
+
+=padding($direction, $max-value, $min-value, $breakpoint)
+  +responsive-spacing(padding, $direction, $max-value, $min-value, $breakpoint)
 
 =grid($columns, $max-outer-gutters, $min-outer-gutters, $alignment)
   $min-vw: map.get($breakpoints, 'small')
@@ -107,6 +150,36 @@ $breakpoints: (
       flex: 0 1 auto
       max-width: 100%
       width: 100%
+
+  @if $columns == 2 and $flow == inline
+    > *:only-child
+      flex: 0 1 100%
+
+    > *:first-child:nth-last-child(odd)
+      flex: 0 1 100%
+
+=circle($size)
+  display: grid
+  place-items: center
+  flex: 0 0 $size
+  width: $size
+  height: $size
+  border-radius: 50%
+
+=state-default
+  background-color: $c-primary
+  border-bottom: 3px solid $c-accent
+  color: $c-link
+
+=state-active
+  background-color: $c-accent
+  border-color: $c-link
+  color: $c-primary
+
+=state-highlight
+  background-color: $c-link
+  border-color: $c-accent
+  color: $c-primary
 
 =smooth
   transition: all ease-in-out 0.5s
