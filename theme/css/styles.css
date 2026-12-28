@@ -153,7 +153,8 @@ button:hover {
 }
 
 .section-container, .page-container {
-  margin-bottom: 4.6875rem;
+  margin-bottom: 1.5625rem;
+  margin-bottom: clamp(1.5625rem, 0rem + 3.90625vw, 4.6875rem);
 }
 
 .section-container {
