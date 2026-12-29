@@ -235,6 +235,13 @@ button:hover {
   justify-self: right;
 }
 
+.navigation, .hero {
+  padding-top: 1.5625rem;
+  padding-top: clamp(1.5625rem, 0.78125rem + 1.953125vw, 3.125rem);
+  padding-bottom: 1.5625rem;
+  padding-bottom: clamp(1.5625rem, 0.78125rem + 1.953125vw, 3.125rem);
+}
+
 .navigation {
   display: flex;
   gap: 0px;
@@ -257,41 +264,8 @@ button:hover {
   flex: 0 1 calc(33.3333333333% - 0px);
   max-width: 100%;
 }
-.navigation {
-  padding-top: 1.5625rem;
-  padding-top: clamp(1.5625rem, 0.78125rem + 1.953125vw, 3.125rem);
-}
-@media (max-width: 56.25em) {
-  .navigation {
-    display: flex;
-    gap: 0rem;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .navigation > * {
-    --flex-child-align: center;
-    --flex-child-justify: center;
-    --flex-child-text: center;
-  }
-  .navigation > * {
-    box-sizing: border-box;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    text-align: var(--flex-child-text, left);
-    align-items: var(--flex-child-align, flex-start);
-    flex: 0 1 auto;
-    max-width: 100%;
-    width: 100%;
-  }
-}
 .navigation > * {
   display: flow;
-}
-@media (max-width: 40em) {
-  .navigation > * {
-    padding-bottom: 1.5625rem;
-  }
 }
 
 .logo {
@@ -299,11 +273,6 @@ button:hover {
   font-size: 1.25rem;
   font-weight: 700;
   color: #ffffff;
-}
-@media (max-width: 56.25em) {
-  .logo {
-    text-align: center;
-  }
 }
 
 .menu {
@@ -359,11 +328,6 @@ button:hover {
   background-color: #ffffff;
   color: rgb(78, 225, 160);
 }
-@media (max-width: 40em) {
-  .socials {
-    justify-content: center;
-  }
-}
 
 .hero {
   display: flex;
@@ -392,9 +356,6 @@ button:hover {
 }
 .hero > *:first-child:nth-last-child(odd) {
   flex: 0 1 100%;
-}
-.hero {
-  padding-bottom: 3.125rem;
 }
 .hero > *:last-child {
   align-self: flex-start;
