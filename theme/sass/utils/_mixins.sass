@@ -26,7 +26,7 @@ $breakpoints: (
 )
 
 =breakpoint($size)
-  @media (width <= map.get($breakpoints, $size))
+  @media (max-width: map.get($breakpoints, $size))
     @content
 
 =responsive-spacing($property, $direction, $max-value, $min-value, $breakpoint)

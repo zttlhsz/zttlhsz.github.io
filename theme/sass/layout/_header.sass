@@ -1,19 +1,26 @@
 @use '../utils' as u
 
-.navigation, .hero
-    +u.padding(y, 50, 25, small)
-
 .navigation
     +u.flexbox(3, inline, expand, middle)
+    +u.padding(top, 50, 25, small)
+
+    +u.breakpoint('medium')
+        +u.flexbox(1, stack, middle, middle, u.rem(0))
 
     & > *
         display: flow
+
+        +u.breakpoint('small')
+            +u.padding(bottom, 25, fix, small)
 
 .logo
     text-align: left
     font-size: u.$fs-logo
     font-weight: u.$fw-bold
     color: u.$c-heading
+
+    +u.breakpoint('medium')
+        text-align: center
 
 .menu
     font-weight: u.$fw-bold
@@ -42,8 +49,13 @@
             background-color: u.$c-link
             color: u.$c-accent
 
+    +u.breakpoint('small')
+        justify-content: center
+        
+
 .hero
     +u.flexbox(2, inline, middle, left, u.rem(20))
+    +u.padding(bottom, 50, fix, small)
 
     & > *:last-child
         align-self: flex-start
@@ -62,6 +74,9 @@
 
     & p
         text-align: left
+
+        +u.breakpoint('medium')
+            text-align: center
 
 .hero-image
     /* width: clamp(u.rem(240), 40%, u.rem(560))
