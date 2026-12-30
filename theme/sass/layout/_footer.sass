@@ -1,7 +1,12 @@
 @use '../utils' as u
     
 .footer
+    +u.flex(3, even, row, u.rem(15))
+    +u.margin(y, 50, 30, small)
     color: u.$c-heading
+
+    +u.breakpoint('medium')
+        +u.flex(1, stack, center)
 
     & p
         text-align: left

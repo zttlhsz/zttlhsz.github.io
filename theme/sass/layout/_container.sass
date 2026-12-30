@@ -4,7 +4,7 @@
     +u.grid(1, 50vw, 20vw, center)
 
 .section-title, .page-title
-    +u.margin(bottom, 50, fix, small)
+    +u.margin(bottom, 50, fix, default)
     text-align: center
     font-size: u.$fs-title
     font-weight: u.$fw-bold
@@ -28,17 +28,17 @@
         color: u.$c-accent
 
 .section-container, .page-container
-    +u.margin(bottom, 50, 25, small)
+    +u.margin(bottom, 50, 30, small)
 
 .section-container
-    +u.flexbox(2, inline, expand, left, u.rem(20))
+    +u.flex(2, expand, u.rem(20))
 
     +u.breakpoint('medium')
-        +u.flexbox(1, stack, middle, middle, u.rem(0))
+        +u.flex(1, stack, center, u.rem(20))
 
 .focus
-    +u.margin(bottom, 75, 5, small)
-
+    +u.margin(bottom, 125, 0, small)
+    
 .highlight
     +u.state-highlight
     

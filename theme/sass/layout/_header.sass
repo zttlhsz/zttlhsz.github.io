@@ -1,13 +1,14 @@
 @use '../utils' as u
 
-.navigation, .hero
-    +u.padding(y, 50, 25, small)
-
 .navigation
-    +u.flexbox(3, inline, expand, middle)
+    +u.flex(3, even, row, u.rem(15))
+    +u.margin(y, 50, fix, default)
 
-    & > *
-        display: flow
+    +u.breakpoint('small')
+        +u.flex(1, stack, center)
+
+        & >:not(:last-child)
+            +u.padding(bottom, 25, fix, small)
 
 .logo
     text-align: left
@@ -17,25 +18,13 @@
 
 .menu
     font-weight: u.$fw-bold
-    
-    & a
-        color: u.$c-link
-        +u.smooth
-
-        &:not(:last-child)
-            +u.padding(right, 20, 10, small)
-
-        &:hover
-            color: u.$c-accent
 
 .socials
-    +u.flexbox(3, inline, right, middle, u.rem(10))
-
     & > *
-        +u.circle(u.rem(30))
-        +u.padding(all, 5, fix, small)
+        +u.padding(all, 5, fix, default)
         color: u.$c-link
         border: 1px solid u.$c-link
+        border-radius: 50%
         transition: ease-in-out 1s
 
         &:hover
@@ -43,19 +32,17 @@
             color: u.$c-accent
 
 .hero
-    +u.flexbox(2, inline, middle, left, u.rem(20))
-
-    & > *:last-child
-        align-self: flex-start
+    +u.flex(2, expand, u.rem(20))
+    +u.margin(bottom, 50, 30, small)
 
     +u.breakpoint('medium')
-        +u.flexbox(1, reverse, middle, middle, u.rem(0))
+        +u.flex(1, reverse-stack, center)
 
 .hero-content
-    justify-content: center
+    +u.margin(top, 50, fix, default)
 
     & > *
-        +u.margin(y, 25, 15, small)
+        +u.margin(bottom, 50, 30, small)
 
     & h1 span
         border-bottom: 10px solid u.$c-accent
@@ -67,7 +54,6 @@
             text-align: center
 
 .hero-image
-    /* width: clamp(u.rem(240), 40%, u.rem(560))
     width: fit-content
     filter: grayscale(1)
     +u.smooth

@@ -3,6 +3,7 @@
 @use 'variables' as *
 @use 'sass:math'
 @use 'sass:map'
+@use 'sass:meta'
 @use 'sass:string'
 
 =font-size-responsive($min-vw, $max-vw, $min-value, $max-value)
@@ -88,75 +89,131 @@ $breakpoints: (
   > *
     grid-column: 2 / -2
 
-=flexbox($columns: 1, $flow: inline, $align: left, $child-align: left, $gap: 0px)
+=flex($columns: 2, $mode: expand, $alignment-flow-or-gap: false, $gap: 0px)
+  $nested: false
+  $mobile-flow: false
+  $text-align: left
+  $resolved-gap: $gap
+
+  @if $gap == left or $gap == center
+    @error 'Text alignment belongs in the third flex argument.'
+
+  @if $columns < 1 or $columns > 3
+    @error 'flex supports 1, 2, or 3 columns.'
+
+  @if $columns == 1
+    @if $alignment-flow-or-gap == left or $alignment-flow-or-gap == center
+      $text-align: $alignment-flow-or-gap
+    @else if meta.type-of($alignment-flow-or-gap) == number
+      @if $gap != 0px
+        @error 'Provide the gap either as the third or fourth flex argument, not both.'
+      $resolved-gap: $alignment-flow-or-gap
+    @else if $alignment-flow-or-gap == stack or $alignment-flow-or-gap == reverse-stack
+      @error 'One-column direction belongs in the mode argument.'
+    @else if $alignment-flow-or-gap != false
+      @error 'One-column alignment must be left or center.'
+  @else if $alignment-flow-or-gap == row
+    $nested: true
+  @else if $alignment-flow-or-gap == stack or $alignment-flow-or-gap == reverse-stack
+    $mobile-flow: $alignment-flow-or-gap
+  @else if meta.type-of($alignment-flow-or-gap) == number
+    @if $gap != 0px
+      @error 'Provide the gap either as the third or fourth flex argument, not both.'
+    $resolved-gap: $alignment-flow-or-gap
+  @else if $alignment-flow-or-gap == left or $alignment-flow-or-gap == center
+    @error 'Text alignment is only available for one-column flex layouts.'
+  @else if $alignment-flow-or-gap != false
+    @error 'The third flex argument must be row, stack, reverse-stack, or a gap value.'
+
+  @if $columns == 1 and $mode != stack and $mode != reverse-stack
+    @error 'One-column flex layouts require stack or reverse-stack mode.'
+
+  @if $columns == 2 and $mode != expand
+    @error 'Two-column flex layouts require expand mode.'
+
+  @if $columns == 3 and $mode != even
+    @error 'Three-column flex layouts require even mode.'
+
   display: flex
-  gap: $gap
+  gap: $resolved-gap
 
-  @if $flow == stack
+  @if $columns == 1 and $mode == stack
     flex-direction: column
-
-  @if $flow == reverse
-    flex-direction: column-reverse
-
-  @else if $flow == inline
-    flex-direction: row
-    flex-wrap: wrap
-
-  @if $align == left
-    justify-content: start
-
-  @else if $align == right
-    justify-content: end
-
-  @else if $align == middle
-    justify-content: center
-
-  @else if $align == expand
-    justify-content: space-between
-
-  @else if $align == inherit
-    justify-content: var(--flex-child-justify, flex-start)
-
-  @if $child-align == left
+    text-align: $text-align
     > *
-      --flex-child-align: flex-start
-      --flex-child-justify: flex-start
-      --flex-child-text: left
-
-  @else if $child-align == right
-    > *
-      --flex-child-align: flex-end
-      --flex-child-justify: flex-end
-      --flex-child-text: right
-
-  @else if $child-align == middle
-    > *
-      --flex-child-align: center
-      --flex-child-justify: center
-      --flex-child-text: center
-
-  > *
-    box-sizing: border-box
-    min-width: 0
-    display: flex
-    flex-direction: column
-    text-align: var(--flex-child-text, left)
-    align-items: var(--flex-child-align, flex-start)
-
-    @if $flow == inline
-      flex: 0 1 calc(#{math.div(100%, $columns)} - #{math.div(($columns - 1) * $gap, $columns)})
-      max-width: 100%
-    @else
       flex: 0 1 auto
       max-width: 100%
       width: 100%
+    > *:nth-child(n)
+      text-align: $text-align
+      @if $text-align == center
+        justify-content: center
+      @else
+        justify-content: flex-start
 
-  @if $columns == 2 and $flow == inline
-    > *:only-child
-      flex: 0 1 100%
+  @else if $columns == 1 and $mode == reverse-stack
+    flex-direction: column-reverse
+    text-align: $text-align
+    > *
+      flex: 0 1 auto
+      max-width: 100%
+      width: 100%
+    > *:nth-child(n)
+      text-align: $text-align
+      @if $text-align == center
+        justify-content: center
+      @else
+        justify-content: flex-start
 
-    > *:first-child:nth-last-child(odd)
-      flex: 0 1 100%
+  @else
+    flex-direction: row
+    flex-wrap: wrap
+
+  @if $columns == 2
+    justify-content: space-between
+
+  @if $columns > 1
+    > *
+      box-sizing: border-box
+      min-width: 0
+      flex: 0 1 calc(#{math.div(100%, $columns)} - #{math.div(($columns - 1) * $resolved-gap, $columns)})
+      max-width: 100%
+
+  @if $nested
+    > *
+      display: flex
+      flex-direction: row
+      align-items: center
+      gap: $resolved-gap
+
+    @if $columns == 2
+      > *:first-child
+        justify-content: flex-start
+
+      > *:last-child
+        justify-content: flex-end
+
+    @else if $columns == 3
+      > *:first-child
+        justify-content: flex-start
+
+      > *:nth-child(2)
+        justify-content: center
+
+      > *:last-child
+        justify-content: flex-end
+
+  @if $mobile-flow != false
+    +breakpoint('medium')
+      @if $mobile-flow == reverse-stack
+        flex-direction: column-reverse
+      @else
+        flex-direction: column
+
+      > *
+        flex: 0 1 100%
+        max-width: 100%
+        width: 100%
 
 =circle($size)
   display: grid
