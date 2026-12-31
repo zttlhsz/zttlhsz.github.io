@@ -1,6 +1,6 @@
 # zttlhsz Portfolio
 
-A personal portfolio website showcasing the web applications and automation projects of Attila, a Global Business Data Analyst based in Hungary.
+A personal portfolio website showcasing the web applications and automation projects of mine.
 
 The site is implemented as a lightweight static website with plain HTML, JavaScript, CSS, and SASS. It runs directly on GitHub Pages and uses JavaScript modules to load reusable templates and project content.
 
@@ -72,33 +72,6 @@ A centralized manufacturing and order-fulfillment platform designed to remove da
 |   `-- images/                # Favicons, hero image, and project screenshots
 `-- LICENSE
 ```
-
-## Run Locally
-
-Because the site loads HTML and JavaScript modules with `fetch`, serve it through an HTTP server rather than opening `index.html` directly.
-
-For example, with VS Code:
-
-1. Open the project folder in VS Code.
-2. Install a local server extension such as Live Server.
-3. Open `index.html`.
-4. Use **Open with Live Server**.
-
-You can also use Python's built-in server:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Deploy to GitHub Pages
-
-1. Push the repository to GitHub.
-2. Open **Settings** > **Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose the branch containing `index.html` and the `/` (root) folder.
-5. Save the settings and wait for GitHub Pages to publish the site.
 
 ## License
 
